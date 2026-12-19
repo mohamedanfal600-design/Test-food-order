@@ -1,0 +1,96 @@
+<resources>
+    <string name="app_name">Anfal Orders</string>
+
+    <!-- Navigation -->
+    <string name="nav_shop">Shop</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Shop screen -->
+    <string name="shop_portal_title">Anfal Orders</string>
+    <string name="shop_live_status">Alerts live</string>
+    <string name="shop_paused_status">Alerts muted</string>
+    <string name="shop_refresh">Refresh shop page</string>
+    <string name="shop_home">Return to shop home</string>
+    <string name="shop_keep_awake_on">Keep screen awake enabled</string>
+    <string name="shop_keep_awake_off">Keep screen awake disabled</string>
+    <string name="shop_offline_title">Connection paused</string>
+    <string name="shop_offline_subtitle">Check your kitchen Wi-Fi or mobile data and try loading the shop portal again.</string>
+    <string name="shop_retry">Retry connection</string>
+    <string name="shop_open_external">Open in browser</string>
+    <string name="shop_banner_view">View order</string>
+    <string name="shop_banner_dismiss">Dismiss alert</string>
+    <string name="shop_offline_image_desc">Dish cloche illustration showing disconnected signal</string>
+
+    <!-- Alerts screen -->
+    <string name="alerts_title">Order Alerts</string>
+    <string name="alerts_subtitle">Incoming food order notifications captured from your shop</string>
+    <string name="alerts_filter_all">All</string>
+    <string name="alerts_filter_unread">Unread</string>
+    <string name="alerts_mark_all_read">Mark all read</string>
+    <string name="alerts_clear_all">Clear log</string>
+    <string name="alerts_test_button">Test alert</string>
+    <string name="alerts_empty_title">All quiet in the kitchen</string>
+    <string name="alerts_empty_subtitle">When a new food order arrives in your shop portal, it will ring and appear right here.</string>
+    <string name="alerts_empty_image_desc">Brass restaurant service bell resting on a warm linen counter</string>
+    <string name="alerts_stat_today">Today</string>
+    <string name="alerts_stat_unread">Unread</string>
+    <string name="alerts_stat_total">Total</string>
+    <string name="alerts_open_shop">Open shop</string>
+    <string name="alerts_delete_item">Delete alert</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Control sound, order detection, and kitchen display options</string>
+    <string name="settings_perm_needed_title">Allow notifications</string>
+    <string name="settings_perm_needed_body">Turn on Android notification permission so new food orders chime and pop up even when you switch apps.</string>
+    <string name="settings_perm_enable">Enable notifications</string>
+    <string name="settings_perm_open_settings">Open app settings</string>
+    <string name="settings_perm_granted">Notifications are enabled on this device</string>
+
+    <string name="settings_section_alerts">Order Notifications</string>
+    <string name="settings_sound_title">Play alert chime</string>
+    <string name="settings_sound_subtitle">Sound a chime when a food order arrives</string>
+    <string name="settings_vibrate_title">Vibrate on order</string>
+    <string name="settings_vibrate_subtitle">Pulse vibration pattern for loud kitchens</string>
+    <string name="settings_popup_title">Heads-up popup banner</string>
+    <string name="settings_popup_subtitle">Show floating order card over the shop screen</string>
+    <string name="settings_tone_label">Alert tone style</string>
+    <string name="settings_send_test">Send test food order alert</string>
+
+    <string name="settings_section_detection">Smart Order Detection</string>
+    <string name="settings_web_bridge_title">Web Notification bridge</string>
+    <string name="settings_web_bridge_subtitle">Convert browser Notification alerts into Android popups</string>
+    <string name="settings_dom_watch_title">Page text order watcher</string>
+    <string name="settings_dom_watch_subtitle">Detect new orders added to the live shop page</string>
+    <string name="settings_audio_watch_title">Audio bell watcher</string>
+    <string name="settings_audio_watch_subtitle">Fire a notification whenever the site plays an alert sound</string>
+    <string name="settings_title_watch_title">Page title watcher</string>
+    <string name="settings_title_watch_subtitle">Alert when tab title changes for incoming orders</string>
+    <string name="settings_keywords_label">Order trigger keywords</string>
+    <string name="settings_keywords_hint">Comma-separated words, e.g. new order, order received</string>
+
+    <string name="settings_section_kitchen">Kitchen Display</string>
+    <string name="settings_keep_awake_title">Keep screen awake</string>
+    <string name="settings_keep_awake_subtitle">Prevent the screen from dimming while viewing orders</string>
+    <string name="settings_bg_monitor_title">Background monitor service</string>
+    <string name="settings_bg_monitor_subtitle">Keep checking the shop page while app is minimized</string>
+    <string name="settings_zoom_label">Page text scale</string>
+
+    <string name="settings_section_shop">Shop Connection</string>
+    <string name="settings_url_label">Shop portal URL</string>
+    <string name="settings_save_url">Save URL</string>
+    <string name="settings_reset_url">Reset default</string>
+    <string name="settings_clear_cache">Clear web cache</string>
+    <string name="settings_url_invalid">Enter a valid https:// or http:// shop address</string>
+
+    <!-- Notification channels & service -->
+    <string name="channel_orders_name">Food Order Alerts</string>
+    <string name="channel_orders_desc">High-priority sound and banner alerts when new food orders arrive</string>
+    <string name="channel_monitor_name">Shop Monitor Status</string>
+    <string name="channel_monitor_desc">Shows when background food order monitoring is active</string>
+    <string name="service_monitor_title">Monitoring Anfal Orders</string>
+    <string name="service_monitor_body">Listening for incoming food order updates</string>
+    <string name="service_monitor_stop">Stop</string>
+    <string name="notif_action_open_shop">Open Shop</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Anfal Orders",
+  "description": "Shop portal app with instant food order notifications, live alert log, and kitchen display controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
