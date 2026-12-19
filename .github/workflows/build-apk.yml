@@ -5,9 +5,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -19,19 +22,35 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+      - name: Ensure Android SDK licenses are accepted
+        run: |
+          if [ -z "${ANDROID_HOME:-}" ] && [ -d "/usr/local/lib/android/sdk" ]; then
+            echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+            SDK_DIR="/usr/local/lib/android/sdk"
+          else
+            SDK_DIR="${ANDROID_HOME:-}"
+          fi
+          echo "Using Android SDK at: ${SDK_DIR:-<unset>}"
+          if [ -n "$SDK_DIR" ]; then
+            SDKMGR="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+            if [ -x "$SDKMGR" ]; then
+              yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+            fi
+          fi
 
-      - name: Prepare signing keystore, env, and Gradle wrapper
+      - name: Prepare signing keystore and environment
         run: |
           if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
             base64 -d debug.keystore.base64 > debug.keystore
           fi
           if [ ! -f debug.keystore ]; then
-            keytool -genkeypair -v \
+            keytool -genkeypair -noprompt \
               -keystore debug.keystore \
               -storepass android \
               -alias androiddebugkey \
@@ -44,14 +63,29 @@ jobs:
           if [ ! -f .env ] && [ -f .env.example ]; then
             cp .env.example .env
           fi
-          chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" --stacktrace
+
+      - name: Rename APK for easy install
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Anfal-Orders.apk
+          ls -lh Anfal-Orders.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Anfal-Orders-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Anfal-Orders.apk
+          retention-days: 30
           if-no-files-found: error
+
+      - name: Publish direct APK download in Releases
+        uses: softprops/action-gh-release@v2
+        if: success()
+        with:
+          tag_name: latest
+          name: Anfal Orders APK
+          body: Direct Android APK download for Anfal Orders (tap Anfal-Orders.apk below to install).
+          make_latest: "true"
+          files: Anfal-Orders.apk
